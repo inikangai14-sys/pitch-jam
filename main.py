@@ -16,6 +16,10 @@ PITCH = (
 
 
 def main() -> None:
+    lines = PITCH.rstrip("\n").split("\n")
+    assert len(lines) == 4, f"pitch must be exactly 4 lines, got {len(lines)}"
+    assert len(PITCH) <= 800, f"pitch must be <= 800 chars, got {len(PITCH)}"
+    assert len(PITCH.split()) <= 120, "pitch must be <= 120 words"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(PITCH)
